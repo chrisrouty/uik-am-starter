@@ -1,0 +1,42 @@
+@use "@visiativ/uik-core/theme/variables/colors" as colors;
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  .subTitle {
+    font-size: 14px;
+    margin-top: -8px;
+    color: colors.$text-low;
+    font-weight: normal;
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.icon-buttons {
+  display: flex;
+  align-items: center;
+}
+
+/* todo: a revoir */
+.sidenav-item-selected {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.uik-avatar-container {
+  display: flex;
+  align-items: center;
+  border: 2px solid colors.$grey-bg;
+  border-radius: 50px;
+  padding: 5px 16px 5px 5px;
+  .profile-username {
+    font-size: 14px;
+  }
+  .icon {
+    transform: rotate( 90deg );
+  }
+}

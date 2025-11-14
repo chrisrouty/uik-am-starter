@@ -4,6 +4,39 @@
       <mat-icon aria-label="Toggle sidenav">menu</mat-icon>
     </button>
   }
-  Page title
-</mat-toolbar>
 
+  <div class="header-left">
+    <h1 class="uik-h3">{{ pageTitle }}</h1>
+    @if (subTitle) {
+      <span class="subTitle">{{ subTitle }}</span>
+    }
+  </div>
+
+  <div class="header-right">
+    <div class="icon-buttons">
+      <a mat-icon-button class="me-1">
+        <mat-icon aria-label="stars">star</mat-icon>
+      </a>
+      <a
+        mat-icon-button
+        routerLink="/cart"
+        routerLinkActive="sidenav-item-selected"
+        aria-label="Cart"
+        class="me-1"
+      >
+        <mat-icon>shopping_basket</mat-icon>
+      </a>
+      <a mat-icon-button class="me-1">
+        <mat-icon aria-label="help">help_outline</mat-icon>
+      </a>
+    </div>
+
+    <div>
+    </div>
+    <div class="uik-avatar-container">
+      <uik-avatar fullName="Marcus Stanley" class="me-2"></uik-avatar>
+      <span class="profile-username me-1">Marcus Stanley</span>
+      <mat-icon aria-label="chevron_bottom" class="icon">chevron_right</mat-icon>
+    </div>
+  </div>
+</mat-toolbar>

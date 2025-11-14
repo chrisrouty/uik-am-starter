@@ -1,16 +1,21 @@
 <mat-sidenav-container uikSidenavLayout>
-  <mat-sidenav mode="side" #sidenav
-               [opened]="layoutMatchesSmallViewport() === false"
-               [mode]="layoutMatchesSmallViewport() ? 'over' : 'side'"
-               [fixedInViewport]="layoutMatchesSmallViewport()" fixedTopGap="0">
+  <mat-sidenav
+    mode="side" #sidenav
+    [opened]="layoutMatchesSmallViewport() === false"
+    [mode]="layoutMatchesSmallViewport() ? 'over' : 'side'"
+    [fixedInViewport]="layoutMatchesSmallViewport()" fixedTopGap="0"
+  >
     <a routerLink="/">
       <uik-sidenav-logo></uik-sidenav-logo>
     </a>
 
     <mat-nav-list>
-      <a uikSidenavNavigationRoute routerLink="/catalog"
-         routerLinkActive="sidenav-item-selected"
-         routeLabel="Catalog">
+      <a
+        uikSidenavNavigationRoute
+        routerLink="/home"
+        routerLinkActive="sidenav-item-selected"
+        routeLabel="Catalog"
+      >
         <mat-icon>shopping_bag</mat-icon>
       </a>
       <mat-divider />
@@ -30,9 +35,12 @@
         <mat-icon fontIcon="fa-figma" fontSet="fa-brands"></mat-icon>
       </a>
     </mat-nav-list>
+
     <uik-sidenav-layout-toggle></uik-sidenav-layout-toggle>
   </mat-sidenav>
+
   <mat-sidenav-content>
     <router-outlet></router-outlet>
   </mat-sidenav-content>
+
 </mat-sidenav-container>
