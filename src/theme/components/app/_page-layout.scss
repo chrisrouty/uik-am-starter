@@ -1,13 +1,21 @@
 @use "@visiativ/uik-core/theme/variables/colors" as colors;
 
-.app-page-layout {
-
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
   .app-doc-page-layout-header {
     .mat-toolbar {
       uik-toolbar-app-context .mat-h3 {
         font-size: 2.5rem;
       }
     }
+  }
+  .page-content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 16px;
   }
 }
 
