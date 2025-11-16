@@ -5,6 +5,8 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+  background-color: colors.$grey-bg;
+
   .app-doc-page-layout-header {
     .mat-toolbar {
       uik-toolbar-app-context .mat-h3 {
@@ -15,7 +17,6 @@
   .page-content {
     flex: 1 1 auto;
     overflow-y: auto;
-    padding: 16px;
   }
 }
 

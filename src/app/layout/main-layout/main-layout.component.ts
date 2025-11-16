@@ -1,14 +1,10 @@
 import {Component, HostBinding, inject, OnInit} from '@angular/core';
 import {
-  ActivatedRoute,
-  NavigationEnd,
   Router,
-  RouterLink,
-  RouterLinkActive,
   RouterModule,
   RouterOutlet
 } from "@angular/router";
-import {MatSidenav, MatSidenavModule} from "@angular/material/sidenav";
+import { MatSidenav, MatSidenavModule } from "@angular/material/sidenav";
 import {
   UikAmModule,
   UikLayoutBreakpointObserverService,
@@ -16,19 +12,18 @@ import {
   UikSidenavNavigationRouteComponent,
   UikSidenavService
 } from "@visiativ/uik-am";
-import {MatDivider, MatNavList} from "@angular/material/list";
-import {MatIcon} from "@angular/material/icon";
-import {takeUntilDestroyed, toSignal} from "@angular/core/rxjs-interop";
-import {Title} from '@angular/platform-browser';
-import {filter} from 'rxjs';
+import { MatDivider, MatNavList}  from "@angular/material/list";
+import { MatIcon } from "@angular/material/icon";
+import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-main-layout',
   imports: [
-    RouterOutlet,
     MatSidenavModule,
     UikAmModule,
     RouterModule,
+    RouterOutlet,
     MatSidenav,
     MatNavList,
     MatIcon,

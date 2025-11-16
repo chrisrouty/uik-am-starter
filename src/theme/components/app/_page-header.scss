@@ -22,11 +22,6 @@
   align-items: center;
 }
 
-/* todo: a revoir */
-.sidenav-item-selected {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
 .uik-avatar-container {
   display: flex;
   align-items: center;
@@ -38,5 +33,8 @@
   }
   .icon {
     transform: rotate( 90deg );
+  }
+  &:hover {
+    background-color: colors.$grey-bg !important;
   }
 }
