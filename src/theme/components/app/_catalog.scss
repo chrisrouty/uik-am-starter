@@ -20,6 +20,14 @@
       align-items: center;
     }
   }
+  .product-pagination {
+    display: flex;
+    justify-content: space-between;
+    border-radius: 15px;
+    background-color: colors.$white-bg;
+    padding: 16px;
+    z-index: 2;
+  }
 
   .product-content {
     display: grid;

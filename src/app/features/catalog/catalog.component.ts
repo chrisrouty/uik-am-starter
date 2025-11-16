@@ -1,14 +1,16 @@
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';  // ← AJOUTEZ CECI
+import { FormsModule } from '@angular/forms';
 import { UikAmModule } from "@visiativ/uik-am";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';  // ← AJOUTEZ CECI
-import { MatIconModule } from '@angular/material/icon';    // ← AJOUTEZ CECI
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
 import { PageLayoutComponent } from '../../layout/page-layout/page-layout.component';
+import { MatButtonToggleGroup } from '@angular/material/button-toggle';
+import { MatButtonToggle } from '@angular/material/button-toggle';
 
 interface ProductSpecifications {
   label?: string;
@@ -42,6 +44,8 @@ interface Product {
     MatInputModule,
     MatIconModule,
     PageLayoutComponent,
+    MatButtonToggleGroup,
+    MatButtonToggle
   ],
   templateUrl: './catalog.component.html',
 })

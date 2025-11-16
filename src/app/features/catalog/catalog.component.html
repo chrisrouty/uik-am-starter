@@ -6,22 +6,33 @@
         <input
           #filterInput
           matInput
+          [(ngModel)]="filterInput.value"
           (input)="onFilterChange(filterInput.value)"
-          placeholder="Filtrer les produits"
+          placeholder="trouver un article"
         />
-        <mat-icon
-          mat-suffix
-          (click)="resetFilter(filterInput)"
+        <mat-icon matSuffix (click)="resetFilter(filterInput)"
           class="uik-cursor-pointer"
-          [class.uik-invisible]="!filterInput.value"
-        >close</mat-icon>
+          [class.uik-invisible]="!filterValue"
+        >
+          close
+        </mat-icon>
       </mat-form-field>
       <div class="product-tools">
         <div>
           <span>{{ filteredData.length }} product(s)</span>
         </div>
         <div>
-          <button>Grid/List</button>
+          <mat-button-toggle-group
+            name="view"
+            aria-label="view catalog"
+          >
+            <mat-button-toggle value="grid">
+              <mat-icon>grid_view</mat-icon>
+            </mat-button-toggle>
+            <mat-button-toggle value="list">
+              <mat-icon>list_view</mat-icon>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
         </div>
       </div>
     </div>
@@ -33,12 +44,19 @@
         <img mat-card-image [src]="baseUrl + product.image" alt="Image from design system" class="uik-color-mix-40-bg p-2">
         <mat-card-header>
           <mat-card-title>{{ product.name }}</mat-card-title>
+          <mat-card-subtitle>{{ product.category }}</mat-card-subtitle>
         </mat-card-header>
-        <mat-card-actions>
-          <button color="primary" mat-button>Action 1</button>
+        <mat-card-actions style="margin-top: auto;">
+          <button color="primary" mat-button>
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to cart
+          </button>
           <span class="flex-grow-1"></span>
           <button mat-icon-button>
-            <mat-icon>favorite</mat-icon>
+            <mat-icon>star_outline</mat-icon>
+          </button>
+          <button mat-icon-button>
+            <mat-icon>info</mat-icon>
           </button>
           <button mat-icon-button>
             <mat-icon>more_vert</mat-icon>
@@ -61,6 +79,9 @@
       <div *ngIf="filteredData.length === 0" class="no-results">
         <p>No products found matching "{{ filterValue }}"</p>
       </div>
+    </div>
+    <div class="product-pagination">
+      <div>PAGINATION</div>
     </div>
   </div>
 </app-page-layout>
