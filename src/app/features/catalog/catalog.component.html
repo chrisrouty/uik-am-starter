@@ -1,5 +1,66 @@
 <app-page-layout>
-  <div class="p-6">
-    <p>Welcome !</p>
+  <div class="product-list">
+    <div class="product-filter">
+      <mat-form-field appearance="outline" class="uik-filter-input">
+        <mat-icon matPrefix>filter_list</mat-icon>
+        <input
+          #filterInput
+          matInput
+          (input)="onFilterChange(filterInput.value)"
+          placeholder="Filtrer les produits"
+        />
+        <mat-icon
+          mat-suffix
+          (click)="resetFilter(filterInput)"
+          class="uik-cursor-pointer"
+          [class.uik-invisible]="!filterInput.value"
+        >close</mat-icon>
+      </mat-form-field>
+      <div class="product-tools">
+        <div>
+          <span>{{ filteredData.length }} product(s)</span>
+        </div>
+        <div>
+          <button>Grid/List</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-content">
+      <mat-card *ngFor="let product of filteredData"
+        appearance="outlined"
+        class="card"
+      >
+        <img mat-card-image [src]="baseUrl + product.image" alt="Image from design system" class="uik-color-mix-40-bg p-2">
+        <mat-card-header>
+          <mat-card-title>{{ product.name }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-actions>
+          <button color="primary" mat-button>Action 1</button>
+          <span class="flex-grow-1"></span>
+          <button mat-icon-button>
+            <mat-icon>favorite</mat-icon>
+          </button>
+          <button mat-icon-button>
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+      <!--
+      <article *ngFor="let product of filteredData" class="card">
+        <header class="card-header">
+          <h3>{{ product.name }}</h3>
+        </header>
+        <div class="card-body">
+          {{ product.description || 'No description' }}
+        </div>
+        <div class="card-footer">
+          <button>Add to cart - {{ product.price }} €</button>
+        </div>
+      </article>
+      -->
+      <div *ngIf="filteredData.length === 0" class="no-results">
+        <p>No products found matching "{{ filterValue }}"</p>
+      </div>
+    </div>
   </div>
 </app-page-layout>
