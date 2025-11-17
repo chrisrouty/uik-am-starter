@@ -1,87 +1,154 @@
 <app-page-layout>
   <div class="product-list">
-    <div class="product-filter">
-      <mat-form-field appearance="outline" class="uik-filter-input">
-        <mat-icon matPrefix>filter_list</mat-icon>
-        <input
-          #filterInput
-          matInput
-          [(ngModel)]="filterInput.value"
-          (input)="onFilterChange(filterInput.value)"
-          placeholder="trouver un article"
-        />
-        <mat-icon matSuffix (click)="resetFilter(filterInput)"
-          class="uik-cursor-pointer"
-          [class.uik-invisible]="!filterValue"
-        >
-          close
-        </mat-icon>
-      </mat-form-field>
-      <div class="product-tools">
-        <div>
-          <span>{{ filteredData.length }} product(s)</span>
+
+    <div
+      class="product-filter"
+      [class.selectActived]="selectedProducts.size > 0"
+    >
+      <ng-container *ngIf="selectedProducts.size > 0; else noSelection">
+        <div class="d-flex align-items-center gap-4">
+          <div class="d-flex align-items-center">
+            <mat-checkbox
+              class="product-checkbox"
+              aria-label="Select product"
+              [checked]="isAllSelected"
+              [indeterminate]="isSomeSelected"
+              (change)="onToggleSelectAll($event)"
+            ></mat-checkbox>
+            <span>{{ selectedProducts.size }} selected</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button color="primary" mat-flat-button>
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to cart
+            </button>
+            <button color="primary" mat-button>
+              <mat-icon>stars</mat-icon>
+              Add to favorite
+            </button>
+          </div>
         </div>
-        <div>
-          <mat-button-toggle-group
-            name="view"
-            aria-label="view catalog"
+      </ng-container>
+
+      <ng-template #noSelection>
+        <mat-form-field appearance="outline"
+          class="uik-filter-input"
+        >
+          <mat-icon matPrefix>filter_list</mat-icon>
+          <input
+            #filterInput
+            matInput
+            [(ngModel)]="filterInput.value"
+            (input)="onChangeFilter(filterInput.value)"
+            placeholder="Trouver un article"
+          />
+          <mat-icon
+            matSuffix
+            (click)="onResetFilter(filterInput)"
+            class="uik-cursor-pointer"
+            [class.uik-invisible]="!filterValue"
           >
+            close
+          </mat-icon>
+        </mat-form-field>
+        <div class="product-tools">
+          <span>{{ filteredData.length }} product(s)</span>
+
+          <mat-button-toggle-group name="view" aria-label="View catalog">
             <mat-button-toggle value="grid">
               <mat-icon>grid_view</mat-icon>
             </mat-button-toggle>
             <mat-button-toggle value="list">
-              <mat-icon>list_view</mat-icon>
+              <mat-icon>list</mat-icon>
             </mat-button-toggle>
           </mat-button-toggle-group>
         </div>
-      </div>
+      </ng-template>
     </div>
+
     <div class="product-content">
-      <mat-card *ngFor="let product of filteredData"
-        appearance="outlined"
-        class="card"
-      >
-        <img mat-card-image [src]="baseUrl + product.image" alt="Image from design system" class="uik-color-mix-40-bg p-2">
-        <mat-card-header>
-          <mat-card-title>{{ product.name }}</mat-card-title>
-          <mat-card-subtitle>{{ product.category }}</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-actions style="margin-top: auto;">
-          <button color="primary" mat-button>
-            <mat-icon>add_shopping_cart</mat-icon>
-            Add to cart
-          </button>
-          <span class="flex-grow-1"></span>
-          <button mat-icon-button>
-            <mat-icon>star_outline</mat-icon>
-          </button>
-          <button mat-icon-button>
-            <mat-icon>info</mat-icon>
-          </button>
-          <button mat-icon-button>
-            <mat-icon>more_vert</mat-icon>
-          </button>
-        </mat-card-actions>
-      </mat-card>
-      <!--
-      <article *ngFor="let product of filteredData" class="card">
-        <header class="card-header">
-          <h3>{{ product.name }}</h3>
-        </header>
-        <div class="card-body">
-          {{ product.description || 'No description' }}
+      <ng-container *ngIf="isLoadingProducts">
+        <div class="skeleton-grid">
+          <mat-card *ngFor="let g of ghostItems" class="product-card skeleton-card" appearance="outlined">
+            <div class="image-wrapper">
+              <uik-ghosts animation="fade">
+                <uik-ghost width="100%" height="140px"></uik-ghost>
+              </uik-ghosts>
+            </div>
+            <mat-card-header>
+              <mat-card-title>
+                <uik-ghosts animation="fade">
+                  <uik-ghost width="60%"></uik-ghost>
+                </uik-ghosts>
+              </mat-card-title>
+              <mat-card-subtitle>
+                <uik-ghosts animation="fade">
+                  <uik-ghost width="40%"></uik-ghost>
+                </uik-ghosts>
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-actions class="product-actions">
+              <uik-ghosts animation="fade">
+                <uik-ghost width="80px" height="32px"></uik-ghost>
+              </uik-ghosts>
+              <span class="flex-grow-1"></span>
+              <uik-ghosts animation="fade">
+                <uik-ghost width="24px" height="24px"></uik-ghost>
+              </uik-ghosts>
+              <uik-ghosts animation="fade">
+                <uik-ghost width="24px" height="24px"></uik-ghost>
+              </uik-ghosts>
+              <uik-ghosts animation="fade">
+                <uik-ghost width="24px" height="24px"></uik-ghost>
+              </uik-ghosts>
+            </mat-card-actions>
+          </mat-card>
         </div>
-        <div class="card-footer">
-          <button>Add to cart - {{ product.price }} €</button>
+      </ng-container>
+
+      <ng-container *ngIf="!isLoadingProducts">
+        <mat-card *ngFor="let product of filteredData"
+          appearance="outlined"
+          class="product-card"
+        >
+          <mat-checkbox
+            class="product-checkbox"
+            [checked]="selectedProducts.has(product.id)"
+            (change)="onToggleSelected(product)"
+            aria-label="Select product"
+          ></mat-checkbox>
+
+          <div class="image-wrapper">
+            <img mat-card-image [src]="baseUrl + product.image" alt="{{ product.name }}" />
+          </div>
+
+          <mat-card-header>
+            <mat-card-title>{{ product.name }}</mat-card-title>
+            <mat-card-subtitle>{{ product.category }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-actions class="product-actions" style="margin-top: auto;">
+            <button color="primary" mat-button>
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to cart
+            </button>
+            <span class="flex-grow-1"></span>
+            <button mat-icon-button><mat-icon>star_outline</mat-icon></button>
+            <button mat-icon-button><mat-icon>info</mat-icon></button>
+            <button mat-icon-button><mat-icon>more_vert</mat-icon></button>
+          </mat-card-actions>
+        </mat-card>
+      </ng-container>
+
+      <ng-container *ngIf="filteredData.length === 0" class="no-results">
+        <div>
+          <p>No products found matching "{{ filterValue }}"</p>
         </div>
-      </article>
-      -->
-      <div *ngIf="filteredData.length === 0" class="no-results">
-        <p>No products found matching "{{ filterValue }}"</p>
-      </div>
+      </ng-container>
     </div>
+
     <div class="product-pagination">
-      <div>PAGINATION</div>
+      PAGINATION
     </div>
   </div>
 </app-page-layout>
