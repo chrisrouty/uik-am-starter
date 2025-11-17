@@ -211,7 +211,7 @@ export class CatalogComponent implements OnInit {
       .get<Product[]>('http://localhost:3000/products')
       .subscribe(data => {
         this.products = data;
-        this.filteredData = [...data];
+        this.filteredData = [ ...data ];
         this.isLoadingProducts = false;
       });
   }

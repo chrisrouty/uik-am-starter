@@ -1,6 +1,25 @@
 <app-page-layout>
   <h1>Panier</h1>
-  <div>
-    <p>Aucun produit dans le panier</p>
+  <div class="product-list">
+    <div *ngFor="let product of cartProductItems" class="card-product-item">
+      <div class="image-wrapper">
+        <img mat-card-image [src]="baseUrl + product.image" alt="{{ product.name }}" />
+      </div>
+      <div>
+        <p>{{ product.name }} - Quantité: {{ product.quantity }}</p>
+        <div class="product-tags">
+          <div *ngFor="let tag of product?.tags">
+            <span>{{ tag }}</span>
+          </div>
+        </div>
+        <p>{{ product.description }}</p>
+        <p>{{ product.offer }}</p>
+        <p>{{ product.price }}</p>
+      </div>
+
+    </div>
+    <div *ngIf="cartProductItems.length === 0">
+      <p>Aucun produit dans le panier</p>
+    </div>
   </div>
 </app-page-layout>

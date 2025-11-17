@@ -50,16 +50,6 @@ export class PageHeaderComponent {
     return this.cartService.totalItems();
   }
 
-  ngOnInit(): void {
-    this.updateTitles();
-
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
-        this.updateTitles();
-      });
-  }
-
   private updateTitles(): void {
     let route = this.activatedRoute;
 
@@ -70,4 +60,15 @@ export class PageHeaderComponent {
     this.pageTitle = route.snapshot.data['title'] ?? this.titleService.getTitle();
     this.subTitle = route.snapshot.data['subTitle'] ?? null;
   }
+
+  ngOnInit(): void {
+    this.updateTitles();
+
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.updateTitles();
+      });
+  }
+
 }
