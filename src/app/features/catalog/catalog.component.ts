@@ -61,6 +61,8 @@ export class CatalogComponent implements OnInit {
   @HostBinding('class') class = 'app-catalog';
 
   baseUrl: string = 'http://localhost:3000';
+  itemsPerPage: number = 10;
+  currentPage: number = 1;
 
   products: Product[] = [];
   filterValue: string = '';
@@ -73,7 +75,6 @@ export class CatalogComponent implements OnInit {
   readonly name = model('');
   readonly dialog = inject(MatDialog);
 
-
   constructor(private http: HttpClient) {}
 
   applyDataFilter() {
@@ -81,15 +82,15 @@ export class CatalogComponent implements OnInit {
 
     if (!filter) {
       this.filteredData = [...this.products];
-      return;
+    } else {
+      this.filteredData = this.products.filter(item =>
+        item.name?.toLowerCase().includes(filter) ||
+        item.category?.toLowerCase().includes(filter) ||
+        item.description?.toLowerCase().includes(filter)
+      );
     }
-
-    this.filteredData = this.products.filter(item =>
-      item.name?.toLowerCase().includes(filter) ||
-      item.category?.toLowerCase().includes(filter) ||
-      item.description?.toLowerCase().includes(filter)
-    );
-  };
+    this.currentPage = 1;
+  }
 
   onChangeFilter(value: string) {
     this.filterValue = value;
@@ -144,12 +145,22 @@ export class CatalogComponent implements OnInit {
       if (result !== undefined) {}
     });
   }
-
   openLargeDialog = (productId: number): void => {
     const currentProduct = this.products.find(product => product.id === productId);
 
     if (currentProduct) {
       this.openDialog(this.dialogConfigPresets.large, currentProduct);
+    }
+  }
+
+  goPreviousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+  goNextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
     }
   }
 
@@ -165,6 +176,15 @@ export class CatalogComponent implements OnInit {
 
     return selectedCount > 0 && selectedCount < this.filteredData.length;
   }
+  get totalPages(): number {
+    return Math.ceil(this.filteredData.length / this.itemsPerPage);
+  }
+  get paginatedProducts(): Product[] {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    return this.filteredData.slice(startIndex, endIndex);
+  }
+
 
   ngOnInit(): void {
     this.http
