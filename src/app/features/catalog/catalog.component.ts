@@ -1,6 +1,6 @@
 import {Component, HostBinding, inject, model, OnInit, signal} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import {CommonModule, ViewportScroller} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {UIK_DIALOG_CONFIG_PRESETS, UikAmModule} from "@visiativ/uik-am";
 import { MatButtonModule } from "@angular/material/button";
@@ -58,12 +58,20 @@ export interface Product {
 })
 
 export class CatalogComponent implements OnInit {
+
   @HostBinding('class') class = 'app-catalog';
+
+  constructor(private http: HttpClient) {}
+
+  //private readonly scroller = inject(ViewportScroller);
+
+  readonly dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
+  readonly name = model('');
+  readonly dialog = inject(MatDialog);
 
   baseUrl: string = 'http://localhost:3000';
   itemsPerPage: number = 10;
   currentPage: number = 1;
-
   products: Product[] = [];
   filterValue: string = '';
   filteredData: Product[] = [];
@@ -71,11 +79,6 @@ export class CatalogComponent implements OnInit {
   isLoadingProducts: boolean = true;
   ghostItems: string[] = Array.from({ length: 10 });
 
-  readonly dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
-  readonly name = model('');
-  readonly dialog = inject(MatDialog);
-
-  constructor(private http: HttpClient) {}
 
   applyDataFilter() {
     const filter = this.filterValue.toLowerCase().trim();
@@ -158,6 +161,7 @@ export class CatalogComponent implements OnInit {
       this.currentPage--;
     }
   }
+
   goNextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
