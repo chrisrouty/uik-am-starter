@@ -1,8 +1,8 @@
-import { Component, HostBinding, OnInit } from '@angular/core';
+import {Component, HostBinding, inject, model, OnInit, signal} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { UikAmModule } from "@visiativ/uik-am";
+import {UIK_DIALOG_CONFIG_PRESETS, UikAmModule} from "@visiativ/uik-am";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,21 +12,25 @@ import { PageLayoutComponent } from '../../layout/page-layout/page-layout.compon
 import { MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { MatButtonToggle } from '@angular/material/button-toggle';
 import {MatCheckbox, MatCheckboxChange} from '@angular/material/checkbox';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
+import {DialogSimpleTemplate} from '../../shared/components/dialog/dialog-simple-template';
 
 interface ProductSpecifications {
   label?: string;
   value?: string;
 }
 
-interface Product {
+export interface Product {
   id: number;
   name: string;
   description?: string;
   warranty?: string;
   category?: string;
   tags?: string[];
+  brand?: string;
   warning?: string;
   discount?: string;
+  offer?: string;
   price?: number;
   currency?: string;
   image?: string;
@@ -35,6 +39,7 @@ interface Product {
 
 @Component({
   selector: 'app-catalog',
+  standalone: true,
   imports: [
     CommonModule,
     FormsModule,
@@ -55,6 +60,8 @@ interface Product {
 export class CatalogComponent implements OnInit {
   @HostBinding('class') class = 'app-catalog';
 
+  baseUrl: string = 'http://localhost:3000';
+
   products: Product[] = [];
   filterValue: string = '';
   filteredData: Product[] = [];
@@ -62,7 +69,10 @@ export class CatalogComponent implements OnInit {
   isLoadingProducts: boolean = true;
   ghostItems: string[] = Array.from({ length: 10 });
 
-  baseUrl: string = 'http://localhost:3000';
+  readonly dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
+  readonly name = model('');
+  readonly dialog = inject(MatDialog);
+
 
   constructor(private http: HttpClient) {}
 
@@ -79,8 +89,7 @@ export class CatalogComponent implements OnInit {
       item.category?.toLowerCase().includes(filter) ||
       item.description?.toLowerCase().includes(filter)
     );
-  }
-
+  };
 
   onChangeFilter(value: string) {
     this.filterValue = value;
@@ -108,6 +117,40 @@ export class CatalogComponent implements OnInit {
     }
 
     console.log("Selected IDs :", Array.from(this.selectedProducts));
+  }
+
+  openDialog(configPreset: MatDialogConfig<any>, product: Product): void {
+    console.log('product modal ===>', product)
+    const dialogRef = this.dialog.open(DialogSimpleTemplate, {
+      ...configPreset,
+      data: {
+        id: product.id,
+        name: product.name,
+        description: product.description,
+        price: product.price,
+        warranty: product.warranty,
+        currency: product.currency,
+        category: product.category,
+        discount: product.discount,
+        offer: product.offer,
+        tags: product.tags,
+        brand: product.brand,
+        image: product.image,
+        specifications: product.specifications,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result !== undefined) {}
+    });
+  }
+
+  openLargeDialog = (productId: number): void => {
+    const currentProduct = this.products.find(product => product.id === productId);
+
+    if (currentProduct) {
+      this.openDialog(this.dialogConfigPresets.large, currentProduct);
+    }
   }
 
   get isAllSelected(): boolean {

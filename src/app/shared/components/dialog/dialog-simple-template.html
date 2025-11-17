@@ -1,0 +1,64 @@
+
+<mat-dialog-content>
+  <div class="d-flex align-items-center">
+    <div class="image-wrapper">
+      <img mat-card-image [src]="baseUrl + data.image" alt="{{ data.name }}" />
+    </div>
+    <div class="column">
+      <h1>{{ data.name }}</h1>
+      <p>{{ data.description }}</p>
+      <p>{{ data.brand }}</p>
+      <p>{{ data.category }}</p>
+      <p>{{ data.warranty }}</p>
+      <p>{{ data.price }}</p>
+      <p>{{ data.currency }}</p>
+      <p>{{ data.offer }}</p>
+      <p>{{ data.discount }}</p>
+      <div class="product-specs">
+        <h5>Spécifications Techniques</h5>
+        <div *ngFor="let spec of data?.specifications">
+          <div>{{ spec.label }}</div>
+          <div>{{ spec.value }}</div>
+        </div>
+      </div>
+      <div class="product-tags">
+        <h5>Tags</h5>
+        <div *ngFor="let tag of data?.tags">
+          <span>{{ tag }}</span>
+        </div>
+      </div>
+      <button mat-button (click)="onCancel()">No Thanks</button>
+      <button
+        mat-flat-button
+        [mat-dialog-close]=""
+        cdkFocusInitial
+        color="primary"
+      >Ok</button>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<style>
+  .d-flex {
+    height: 100%;
+    align-items: stretch !important;
+  }
+  .image-wrapper {
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    padding: 10px;
+    img {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      padding: 0 !important;
+    }
+  }
+  .column {
+    width: 50%;
+    height: 100%;
+  }
+</style>
