@@ -18,7 +18,7 @@
             <span>{{ selectedProducts.size }} selected</span>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <button color="primary" mat-flat-button>
+            <button color="primary" mat-flat-button (click)="addToCartSelected()">
               <mat-icon>add_shopping_cart</mat-icon>
               Add to cart
             </button>
@@ -128,7 +128,7 @@
           </mat-card-header>
 
           <mat-card-actions class="product-actions" style="margin-top: auto;">
-            <button color="primary" mat-button>
+            <button color="primary" mat-button (click)="addToCart(product)">
               <mat-icon>add_shopping_cart</mat-icon>
               Add to cart
             </button>

@@ -2,7 +2,7 @@ import {Component, HostBinding, inject, model, OnInit, signal} from '@angular/co
 import { HttpClient } from '@angular/common/http';
 import {CommonModule, ViewportScroller} from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {UIK_DIALOG_CONFIG_PRESETS, UikAmModule} from "@visiativ/uik-am";
+import { UIK_DIALOG_CONFIG_PRESETS, UikAmModule } from "@visiativ/uik-am";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -11,9 +11,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { PageLayoutComponent } from '../../layout/page-layout/page-layout.component';
 import { MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { MatButtonToggle } from '@angular/material/button-toggle';
-import {MatCheckbox, MatCheckboxChange} from '@angular/material/checkbox';
-import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
-import {DialogSimpleTemplate} from '../../shared/components/dialog/dialog-simple-template';
+import { MatCheckbox, MatCheckboxChange } from '@angular/material/checkbox';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { DialogSimpleTemplate } from '../../shared/components/dialog/dialog-simple-template';
+import { CartService } from '../../services/cart.service';
 
 interface ProductSpecifications {
   label?: string;
@@ -68,6 +69,7 @@ export class CatalogComponent implements OnInit {
   readonly dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
   readonly name = model('');
   readonly dialog = inject(MatDialog);
+  readonly cartService = inject(CartService);
 
   baseUrl: string = 'http://localhost:3000';
   itemsPerPage: number = 10;
@@ -156,12 +158,26 @@ export class CatalogComponent implements OnInit {
     }
   }
 
+  addToCartSelected(): void {
+    this.selectedProducts.forEach(productId => {
+      const productToAdd = this.products.find(p => p.id === productId);
+      if (productToAdd) {
+        this.cartService.addToCart(productToAdd);
+      }
+    });
+  };
+  addToCart(product: Product): void {
+    if (!product || !product.id) {
+      return;
+    }
+    this.cartService.addToCart(product);
+  }
+
   goPreviousPage(): void {
     if (this.currentPage > 1) {
       this.currentPage--;
     }
   }
-
   goNextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;

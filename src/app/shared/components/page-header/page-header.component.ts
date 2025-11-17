@@ -9,6 +9,7 @@ import {toSignal} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, NavigationEnd, Router, RouterModule} from '@angular/router';
 import {Title} from '@angular/platform-browser';
 import {filter} from 'rxjs';
+import {CartService} from '../../../services/cart.service';
 
 @Component({
   selector: 'app-page-header',
@@ -37,10 +38,16 @@ export class PageHeaderComponent {
   pageTitle: string = '';
   subTitle: string | null = null;
 
+  readonly cartService = inject(CartService);
+
   layoutMatchesSmallViewport = toSignal(this.layoutBreakpointObserverService.matchesSmallViewport$);
 
   toggleSidenav() {
     this.sidenavService.toggleSidenav();
+  }
+
+  get cartTotalItems(): number {
+    return this.cartService.totalItems();
   }
 
   ngOnInit(): void {

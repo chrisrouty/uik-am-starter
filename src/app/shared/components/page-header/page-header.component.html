@@ -11,7 +11,8 @@
       <span class="subTitle">{{ subTitle }}</span>
     }
   </div>
-
+  <p>
+  </p>
   <div class="header-right">
     <div class="icon-buttons">
       <a mat-icon-button class="me-1">
@@ -25,6 +26,9 @@
         class="me-1"
       >
         <mat-icon>shopping_basket</mat-icon>
+        <span class="badge">
+          {{ cartTotalItems }}
+        </span>
       </a>
       <a mat-icon-button class="me-1">
         <mat-icon aria-label="help">help_outline</mat-icon>
@@ -44,5 +48,21 @@
   /* todo: a revoir */
   .sidenav-item-selected {
     background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #5c04da;
+    color: white;
+    border-radius: 22px;
+    padding: 2px 6px;
+    font-size: 12px;
   }
 </style>
