@@ -15,6 +15,7 @@ import { MatCheckbox, MatCheckboxChange } from '@angular/material/checkbox';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { DialogSimpleTemplate } from '../../shared/components/dialog/dialog-simple-template';
 import { CartService } from '../../services/cart.service';
+import {FavoritesService} from '../../services/favorites.service';
 
 interface ProductSpecifications {
   label?: string;
@@ -70,6 +71,7 @@ export class CatalogComponent implements OnInit {
   readonly name = model('');
   readonly dialog = inject(MatDialog);
   readonly cartService = inject(CartService);
+  readonly favoritesService = inject(FavoritesService);
 
   baseUrl: string = 'http://localhost:3000';
   itemsPerPage: number = 10;
@@ -174,6 +176,13 @@ export class CatalogComponent implements OnInit {
     this.cartService.addToCart(product);
   }
 
+  addToFavorites(product: Product): void {
+    if (!product || !product.id) {
+      return;
+    }
+    this.favoritesService.toggleFavorite(product);
+  }
+
   goPreviousPage(): void {
     if (this.currentPage > 1) {
       this.currentPage--;
@@ -183,6 +192,10 @@ export class CatalogComponent implements OnInit {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
     }
+  }
+
+  isFavorite(product: Product) {
+    return this.favoritesService.favoritesItems().some(p => p.id === product.id);
   }
 
   get isAllSelected(): boolean {

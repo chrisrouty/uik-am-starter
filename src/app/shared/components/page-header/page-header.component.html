@@ -17,6 +17,9 @@
     <div class="icon-buttons">
       <a mat-icon-button class="me-1">
         <mat-icon aria-label="stars">star</mat-icon>
+        <span *ngIf="favoritesTotalItems > 0" class="badge">
+          {{ favoritesTotalItems }}
+        </span>
       </a>
       <a
         mat-icon-button
@@ -26,7 +29,7 @@
         class="me-1"
       >
         <mat-icon>shopping_basket</mat-icon>
-        <span class="badge">
+        <span *ngIf="cartTotalItems > 0" class="badge">
           {{ cartTotalItems }}
         </span>
       </a>

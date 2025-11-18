@@ -10,11 +10,14 @@ import {ActivatedRoute, NavigationEnd, Router, RouterModule} from '@angular/rout
 import {Title} from '@angular/platform-browser';
 import {filter} from 'rxjs';
 import {CartService} from '../../../services/cart.service';
+import {FavoritesService} from '../../../services/favorites.service';
+import {CommonModule} from '@angular/common';
 
 @Component({
   selector: 'app-page-header',
   standalone: true,
   imports: [
+    CommonModule,
     MatSidenavModule,
     UikAmModule,
     RouterModule,
@@ -39,6 +42,7 @@ export class PageHeaderComponent {
   subTitle: string | null = null;
 
   readonly cartService = inject(CartService);
+  readonly favoritesService = inject(FavoritesService);
 
   layoutMatchesSmallViewport = toSignal(this.layoutBreakpointObserverService.matchesSmallViewport$);
 
@@ -48,6 +52,10 @@ export class PageHeaderComponent {
 
   get cartTotalItems(): number {
     return this.cartService.totalItems();
+  }
+
+  get favoritesTotalItems(): number {
+    return this.favoritesService.totalItems();
   }
 
   private updateTitles(): void {
