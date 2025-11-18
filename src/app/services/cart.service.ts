@@ -9,13 +9,15 @@ export interface CartItem extends Product {
   providedIn: 'root'
 })
 export class CartService {
+
+  constructor() { }
+
   private cartItemsMap = signal<Map<number, CartItem>>(new Map());
 
   cartItems = computed(() => Array.from(this.cartItemsMap().values()));
 
   totalItems = computed(() => this.cartItems().reduce((sum, item) => sum + item.quantity, 0));
 
-  constructor() { }
 
   addToCart(product: Product): void {
     const itemId = product.id;

@@ -165,6 +165,7 @@ export class CatalogComponent implements OnInit {
         this.cartService.addToCart(productToAdd);
       }
     });
+    this.selectedProducts.clear();
   };
   addToCart(product: Product): void {
     if (!product || !product.id) {
