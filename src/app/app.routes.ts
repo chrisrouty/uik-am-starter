@@ -29,6 +29,13 @@ export const routes: Routes = [
         data: {
           title: 'Checkout',
         }
+      },
+      {
+        path: 'confirm-payment',
+        component: CheckoutComponent,
+        data: {
+          title: 'Confirm payment',
+        }
       }
 
     ]

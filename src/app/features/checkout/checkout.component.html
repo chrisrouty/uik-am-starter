@@ -1,6 +1,19 @@
 <app-page-layout>
   <h1>Payment processing</h1>
+
   <div>
-    Formulaire de payment
+    <a
+      mat-flat-button
+      routerLink="/confirm-payment"
+      aria-label="confirm-payment"
+      class="me-1"
+      color="primary"
+    >
+      Submit payment
+    </a>
   </div>
+
+  <p>name : fullname, phone number, email</p>
+  <p>delivery address : address, city, zip, country</p>
+  <p>payment : card number, mm/yy, CVV, fullname</p>
 </app-page-layout>
