@@ -1,29 +1,42 @@
 @use "@visiativ/uik-core/theme/variables/colors" as colors;
 
-
-.card-product-item {
+.cart-list {
   display: flex;
-  gap: 20px;
-  align-items: start;
-  background-color: colors.$white-bg;
-  padding: 12px;
-  border-radius: 16px;
-  .product-tags {
+  flex-direction: column;
+  gap: 16px;
+  .card-product-item {
     display: flex;
-    gap: 8px;
-    align-items: center;
+    gap: 20px;
+    align-items: start;
+    background-color: colors.$white-bg;
+    padding: 12px;
+    border-radius: 16px;
+    .product-tags {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
   }
-}
-.image-wrapper {
-  width: 250px;
-  min-width: 250px;
-  height: 250px;
-  overflow: hidden;
-  border-radius: 12px;
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .cart__actions {
+    display: flex;
+    gap: 16px;
+    background-color: colors.$white-bg;
+    border-radius: 12px;
+    padding: 12px 8px;
+    justify-content: flex-end;
   }
-}
+  .image-wrapper {
+    width: 250px;
+    min-width: 250px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 12px;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 
+
+}

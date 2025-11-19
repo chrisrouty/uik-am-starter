@@ -1,6 +1,17 @@
 <app-page-layout>
-  <h1>Panier</h1>
-  <div class="product-list">
+  <div class="cart-list">
+    <div *ngIf="cartProductItems.length > 0" class="cart__actions">
+      <a
+        mat-flat-button
+        routerLink="/checkout"
+        aria-label="checkout"
+        class="me-1"
+        color="primary"
+      >
+        Place the order
+      </a>
+    </div>
+
     <div *ngFor="let product of cartProductItems" class="card-product-item">
       <div class="image-wrapper">
         <img mat-card-image [src]="baseUrl + product.image" alt="{{ product.name }}" />
@@ -16,8 +27,8 @@
         <p>{{ product.offer }}</p>
         <p>{{ product.price }}</p>
       </div>
-
     </div>
+
     <div *ngIf="cartProductItems.length === 0">
       <p>Aucun produit dans le panier</p>
     </div>

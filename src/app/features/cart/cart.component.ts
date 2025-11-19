@@ -1,10 +1,11 @@
 import {Component, HostBinding, inject, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {UikAmModule} from '@visiativ/uik-am';
-import {MatButtonModule} from '@angular/material/button';
+import {MatButton, MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {PageLayoutComponent} from '../../layout/page-layout/page-layout.component';
 import {CartItem, CartService} from '../../services/cart.service';
+import {RouterLink, RouterModule} from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -14,7 +15,9 @@ import {CartItem, CartService} from '../../services/cart.service';
     UikAmModule,
     MatButtonModule,
     MatCardModule,
-    PageLayoutComponent
+    PageLayoutComponent,
+    RouterModule,
+    RouterLink
   ],
   templateUrl: './cart.component.html',
 })

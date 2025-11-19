@@ -2,6 +2,7 @@ import {Routes} from '@angular/router';
 import {MainLayoutComponent} from './layout/main-layout/main-layout.component';
 import {CatalogComponent} from './features/catalog/catalog.component';
 import {CartComponent} from './features/cart/cart.component';
+import {CheckoutComponent} from './features/checkout/checkout.component';
 
 export const routes: Routes = [
   {
@@ -12,16 +13,24 @@ export const routes: Routes = [
         component: CatalogComponent,
         data: {
           title: 'ZBL Industries',
-          subTitle: 'Catalogue produit'
+          subTitle: 'Catalog product'
         }
       },
       {
         path: 'cart',
         component: CartComponent,
         data: {
-          title: 'Votre panier',
+          title: 'Your basket',
         }
       },
+      {
+        path: 'checkout',
+        component: CheckoutComponent,
+        data: {
+          title: 'Checkout',
+        }
+      }
+
     ]
   }
 ];

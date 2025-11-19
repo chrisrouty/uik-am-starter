@@ -5,7 +5,7 @@ import {
   MatDialogClose,
   MatDialogContent,
   MatDialogRef,
-  MatDialogTitle
+  MatDialogTitle,
 } from '@angular/material/dialog';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {MatButton} from "@angular/material/button";
@@ -13,6 +13,7 @@ import {Product} from '../../../features/catalog/catalog.component';
 import {CommonModule} from '@angular/common';
 import {CartService} from '../../../services/cart.service';
 import {MatIcon} from '@angular/material/icon';
+import {MatChip} from '@angular/material/chips';
 
 @Component({
   selector: 'dialog-simple-template-example',
@@ -23,7 +24,8 @@ import {MatIcon} from '@angular/material/icon';
     MatIcon,
     MatDialogContent,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatChip,
   ],
   templateUrl: 'dialog-simple-template.html'
 })
