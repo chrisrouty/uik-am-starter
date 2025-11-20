@@ -57,8 +57,15 @@
       </div>
     </div>
 
-    <div *ngIf="cartProductItems.length === 0">
-      <p>Aucun produit dans le panier</p>
+    <div *ngIf="cartProductItems.length === 0" class="d-flex align-items-center justify-content-center w-100 gap-2 flex-column">
+      <p class="fw-bold m-0">No products in the cart</p>
+      <button
+        mat-flat-button
+        routerLink="/"
+        color="primary"
+      >
+        Back to catalog
+      </button>
     </div>
   </div>
 </app-page-layout>

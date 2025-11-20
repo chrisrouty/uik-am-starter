@@ -30,7 +30,7 @@ export class DialogRouteWrapperComponent implements OnDestroy {
     }
 
     this.dialogRef = this.dialog.open(dialogComponent, {
-      width: '600px',
+      width: '580px',
       data: dialogData,
       disableClose: true,
       autoFocus: true,

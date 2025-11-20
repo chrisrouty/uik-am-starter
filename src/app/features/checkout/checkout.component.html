@@ -1,21 +1,22 @@
 <app-page-layout>
-  <h1>Payment processing</h1>
 
-  <div>
-    <a
-      mat-flat-button
-      (click)="openConfirmPayment()"
-      aria-label="confirm-payment"
-      class="me-1"
-      color="primary"
-    >
-      Submit payment
-    </a>
+  <div class="d-flex justify-content-center align-items-center flex-column">
+    <form>
+      <h1>Form :</h1>
+      <p>name : fullname, phone number, email</p>
+      <p>delivery address : address, city, zip, country</p>
+      <p>payment : card number, mm/yy, CVV, fullname</p>
+      <a
+        mat-flat-button
+        aria-label="confirm-payment"
+        class="me-1"
+        color="primary"
+        (click)="openConfirmPayment()"
+      >
+        Submit payment
+      </a>
+    </form>
   </div>
-
-  <p>name : fullname, phone number, email</p>
-  <p>delivery address : address, city, zip, country</p>
-  <p>payment : card number, mm/yy, CVV, fullname</p>
 
   <router-outlet name="dialog"></router-outlet>
 

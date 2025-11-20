@@ -52,7 +52,7 @@
           </mat-icon>
         </mat-form-field>
         <div class="product-tools">
-          <span>{{ filteredData.length }} product(s)</span>
+          <span class="fw-medium">{{ filteredData.length }} product(s)</span>
 
           <mat-button-toggle-group name="view" aria-label="View catalog">
             <mat-button-toggle value="grid">
@@ -153,7 +153,7 @@
 
     <div class="product-pagination">
       <div class="d-flex align-items-center gap-6 w-100 justify-content-end">
-        <span class="page-info">
+        <span class="fw-medium">
           Page {{ currentPage }} of {{ totalPages }}
         </span>
         <div class="d-flex align-items-center">

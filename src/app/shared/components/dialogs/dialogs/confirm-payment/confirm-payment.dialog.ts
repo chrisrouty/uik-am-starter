@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 import {UikAmModule, UikSpinnerComponent} from '@visiativ/uik-am';
 import {RouterLink} from '@angular/router';
 import {MatIcon} from '@angular/material/icon';
+import {CartService} from '../../../../../services/cart.service';
 
 @Component({
   standalone: true,
@@ -22,7 +23,6 @@ import {MatIcon} from '@angular/material/icon';
     MatDialogModule,
     MatButtonModule,
     MatDialogContent,
-    RouterLink,
     MatIcon,
   ],
 })
@@ -33,14 +33,17 @@ export class ConfirmPaymentDialogComponent {
   dialogRef = inject(MatDialogRef);
   isLoading: boolean = true;
 
+  readonly cartService = inject(CartService);
+
   fakeLoading(duration: number): void {
     setTimeout(() => {
       this.isLoading = false;
     }, duration);
   }
 
-  close() {
-    this.dialogRef.close();
+  backToHome(): void {
+    this.cartService.clearCart();
+    this.dialogRef.close({ redirectTo: '/' });
   }
 
   ngOnInit(): void {
