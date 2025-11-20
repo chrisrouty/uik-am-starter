@@ -16,16 +16,44 @@
       <div class="image-wrapper">
         <img mat-card-image [src]="baseUrl + product.image" alt="{{ product.name }}" />
       </div>
-      <div>
-        <p>{{ product.name }} - Quantité: {{ product.quantity }}</p>
-        <div class="product-tags">
-          <div *ngFor="let tag of product?.tags">
-            <span>{{ tag }}</span>
+      <div class="d-flex flex-column gap-2">
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex flex-column">
+            <h1>{{ product.name }}</h1>
+            <div class="d-flex align-items-center gap-1">
+              <mat-chip *ngFor="let tag of product?.tags" color="info" class="uik-semantic-chip uik-small-chip mat-light">
+                {{ tag }}
+              </mat-chip>
+            </div>
+          </div>
+          <div>
+            <p>{{ product.description }}</p>
+          </div>
+          <div *ngIf="product.offer">
+            <mat-chip color="error" class="uik-semantic-chip">
+              {{ product.offer }}
+            </mat-chip>
+          </div>
+          <div class="pricing">
+            <span class="discount">{{ product.discount }}</span>
+            <span class="price">
+              {{ product.price | usePriceFormat }}
+              <ng-container *ngIf="product.currency === 'EUR'">€</ng-container>
+            </span>
           </div>
         </div>
-        <p>{{ product.description }}</p>
-        <p>{{ product.offer }}</p>
-        <p>{{ product.price }}</p>
+        <div class="d-flex align-items-center gap-2">
+          <mat-form-field>
+            <mat-label>Quantity</mat-label>
+            <mat-select [(ngModel)]="product.quantity">
+              <mat-option *ngFor="let q of quantities" [value]="q">{{ q }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <button mat-flat-button (click)="removeFromCart(product.id)">
+            <mat-icon>delete</mat-icon>
+            <span>Remove product</span>
+          </button>
+        </div>
       </div>
     </div>
 

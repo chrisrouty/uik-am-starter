@@ -1,0 +1,22 @@
+@use "@visiativ/uik-core/theme/variables/colors" as colors;
+
+
+.offer {
+  padding: 6px 8px;
+  background-color: colors.$error;
+  color: white;
+  width: fit-content;
+  border-radius: 8px;
+}
+
+.pricing {
+  font-size: 18px;
+  font-weight: bold;
+  .discount {
+    color: colors.$error;
+    font-weight: lighter;
+  }
+  .price {
+    color: black;
+  }
+}

@@ -13,9 +13,11 @@ import { MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { MatButtonToggle } from '@angular/material/button-toggle';
 import { MatCheckbox, MatCheckboxChange } from '@angular/material/checkbox';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { DialogSimpleTemplate } from '../../shared/components/dialog/dialog-simple-template';
 import { CartService } from '../../services/cart.service';
-import {FavoritesService} from '../../services/favorites.service';
+import { FavoritesService } from '../../services/favorites.service';
+import {
+  ProductDetailsDialogComponent
+} from '../../shared/components/dialogs/dialogs/product-details/product-details.dialog';
 
 interface ProductSpecifications {
   label?: string;
@@ -128,8 +130,7 @@ export class CatalogComponent implements OnInit {
   }
 
   openDialog(configPreset: MatDialogConfig<any>, product: Product): void {
-    console.log('product modal ===>', product)
-    const dialogRef = this.dialog.open(DialogSimpleTemplate, {
+    const dialogRef = this.dialog.open(ProductDetailsDialogComponent, {
       ...configPreset,
       data: {
         id: product.id,

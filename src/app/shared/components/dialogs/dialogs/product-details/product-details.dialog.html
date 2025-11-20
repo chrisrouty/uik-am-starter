@@ -1,4 +1,3 @@
-
 <mat-dialog-content class="p-2 h-100">
   <div class="d-flex align-items-stretch h-100 product-details flex-wrap gap-4">
     <div class="image-wrapper">
@@ -37,7 +36,7 @@
       <div class="pricing">
         <span class="discount">{{ data.discount }}</span>
         <span class="price">
-          {{ data.price }}
+          {{ data.price | usePriceFormat }}
           <ng-container *ngIf="data.currency === 'EUR'">€</ng-container>
         </span>
       </div>
@@ -50,4 +49,3 @@
     </div>
   </div>
 </mat-dialog-content>
-

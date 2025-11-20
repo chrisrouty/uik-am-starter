@@ -11,6 +11,9 @@
     background-color: colors.$white-bg;
     padding: 12px;
     border-radius: 16px;
+    p {
+      margin: 0;
+    }
     .product-tags {
       display: flex;
       gap: 8px;
@@ -24,6 +27,9 @@
     border-radius: 12px;
     padding: 12px 8px;
     justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 2;
   }
   .image-wrapper {
     width: 250px;

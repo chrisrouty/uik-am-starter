@@ -18,7 +18,6 @@ export class CartService {
 
   totalItems = computed(() => this.cartItems().reduce((sum, item) => sum + item.quantity, 0));
 
-
   addToCart(product: Product): void {
     const itemId = product.id;
 
@@ -35,7 +34,7 @@ export class CartService {
     });
   }
 
-  removeFromCart(itemId: number): void {
+  removeCart(itemId: number): void {
     this.cartItemsMap.update(map => {
       const newMap = new Map(map);
       newMap.delete(itemId);

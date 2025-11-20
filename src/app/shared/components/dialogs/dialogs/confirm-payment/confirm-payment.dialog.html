@@ -1,0 +1,19 @@
+<mat-dialog-content class="p-4">
+  <div class="d-flex align-items-center justify-content-center flex-column">
+    <ng-container *ngIf="isLoading">
+      <uik-spinner></uik-spinner>
+      <p>Payment in progress</p>
+    </ng-container>
+    <ng-container *ngIf="!isLoading">
+      <mat-icon>check_circle</mat-icon>
+      <p>Payment accepted</p>
+      <a
+        mat-flat-button
+        color="primary"
+        routerLink="/"
+      >
+        Back to home
+      </a>
+    </ng-container>
+  </div>
+</mat-dialog-content>

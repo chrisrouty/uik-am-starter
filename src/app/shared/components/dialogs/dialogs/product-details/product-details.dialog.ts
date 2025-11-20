@@ -9,15 +9,15 @@ import {
 } from '@angular/material/dialog';
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatButton } from "@angular/material/button";
-import { Product } from '../../../features/catalog/catalog.component';
 import { CommonModule } from '@angular/common';
-import { CartService } from '../../../services/cart.service';
 import { MatIcon } from '@angular/material/icon';
 import { MatChip } from '@angular/material/chips';
+import { Product } from '../../../../../features/catalog/catalog.component';
+import { CartService } from '../../../../../services/cart.service';
+import {UsePriceFormat} from '../../../../pipes/usePriceFormat';
 
 @Component({
-  selector: 'dialog-simple-template-example',
-  standalone: true,
+  selector: 'product-details-dialog',
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -26,13 +26,14 @@ import { MatChip } from '@angular/material/chips';
     MatIcon,
     MatDialogContent,
     MatChip,
+    UsePriceFormat,
   ],
-  templateUrl: 'dialog-simple-template.html'
+  templateUrl: 'product-details.dialog.html'
 })
 
-export class DialogSimpleTemplate {
+export class ProductDetailsDialogComponent {
 
-  readonly dialogRef = inject(MatDialogRef<DialogSimpleTemplate>);
+  readonly dialogRef = inject(MatDialogRef<ProductDetailsDialogComponent>);
   readonly data = inject<Product>(MAT_DIALOG_DATA);
   readonly cartService = inject(CartService);
 

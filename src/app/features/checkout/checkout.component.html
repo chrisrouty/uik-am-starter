@@ -4,7 +4,7 @@
   <div>
     <a
       mat-flat-button
-      routerLink="/confirm-payment"
+      (click)="openConfirmPayment()"
       aria-label="confirm-payment"
       class="me-1"
       color="primary"
@@ -16,4 +16,7 @@
   <p>name : fullname, phone number, email</p>
   <p>delivery address : address, city, zip, country</p>
   <p>payment : card number, mm/yy, CVV, fullname</p>
+
+  <router-outlet name="dialog"></router-outlet>
+
 </app-page-layout>
