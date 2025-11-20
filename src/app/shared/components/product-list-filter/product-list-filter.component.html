@@ -1,0 +1,70 @@
+<div
+  class="product-list__filter"
+  [class.product-list__filter--selection-active]="selectedCount > 0"
+>
+  <ng-container *ngIf="selectedCount > 0; else noSelection">
+    <div class="d-flex align-items-center gap-4">
+      <div class="d-flex align-items-center">
+        <mat-checkbox
+          class="product-list__checkbox"
+          aria-label="Select product"
+          [checked]="isAllSelected"
+          [indeterminate]="isSomeSelected"
+          (change)="onToggleSelectAll($event)"
+        ></mat-checkbox>
+        <span class="product-list__selection-count">{{ selectedCount }} selected</span>
+      </div>
+      <div class="product-list__bulk-actions d-flex align-items-center gap-2">
+        <button color="primary" mat-flat-button (click)="addToCartSelected.emit()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to cart
+        </button>
+        <button color="primary" mat-button (click)="addToFavoriteSelected.emit()">
+          <mat-icon>stars</mat-icon>
+          Add to favorite
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #noSelection>
+    <mat-form-field appearance="outline"
+                    class="uik-filter-input"
+    >
+      <mat-icon matPrefix>filter_list</mat-icon>
+      <input
+        #filterInput
+        matInput
+        [ngModel]="filterValue"
+        (input)="onChangeFilter(filterInput.value)"
+        placeholder="Trouver un article"
+      />
+      <mat-icon
+        matSuffix
+        (click)="onResetFilter()"
+        class="uik-cursor-pointer"
+        [class.uik-invisible]="!filterValue"
+      >
+        close
+      </mat-icon>
+    </mat-form-field>
+    <div class="product-list__tools">
+      <span class="product-list__count ">{{ totalCount }} product(s)</span>
+
+      <mat-button-toggle-group
+        name="view"
+        aria-label="View catalog"
+        class="product-list__view-toggle"
+        [value]="currentViewMode"
+        (change)="onViewChange($event)"
+      >
+        <mat-button-toggle value="grid" class="product-list__view-toggle-button">
+          <mat-icon>grid_view</mat-icon>
+        </mat-button-toggle>
+        <mat-button-toggle value="list" class="product-list__view-toggle-button">
+          <mat-icon>list</mat-icon>
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </ng-template>
+</div>

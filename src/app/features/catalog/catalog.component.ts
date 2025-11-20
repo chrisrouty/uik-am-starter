@@ -18,6 +18,7 @@ import { FavoritesService } from '../../services/favorites.service';
 import {
   ProductDetailsDialogComponent
 } from '../../shared/components/dialogs/dialogs/product-details/product-details.dialog';
+import {ProductListFilterComponent} from '../../shared/components/product-list-filter/product-list-filter.component';
 
 interface ProductSpecifications {
   label?: string;
@@ -54,9 +55,9 @@ export interface Product {
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
-    MatButtonToggleGroup,
-    MatButtonToggle,
     MatCheckbox,
+    ProductListFilterComponent,
+
   ],
   templateUrl: './catalog.component.html',
 })
@@ -105,8 +106,7 @@ export class CatalogComponent implements OnInit {
     this.filterValue = value;
     this.applyDataFilter();
   }
-  onResetFilter(input: HTMLInputElement) {
-    input.value = '';
+  onResetFilter() {
     this.filterValue = '';
     this.applyDataFilter();
   }
@@ -119,8 +119,8 @@ export class CatalogComponent implements OnInit {
 
     console.log("Selected IDs :", Array.from(this.selectedProducts));
   }
-  onToggleSelectAll(event: MatCheckboxChange) {
-    if (event.checked) {
+  onToggleSelectAll(checked: boolean) {
+    if (checked) {
       this.filteredData.forEach(product => this.selectedProducts.add(product.id));
     } else {
       this.filteredData.forEach(product => this.selectedProducts.delete(product.id));
@@ -177,6 +177,15 @@ export class CatalogComponent implements OnInit {
     this.cartService.addToCart(product);
   }
 
+  addToFavoritesSelected(): void {
+    this.selectedProducts.forEach(productId => {
+      const productToAdd = this.products.find(p => p.id === productId);
+      if (productToAdd) {
+        this.favoritesService.toggleFavorite(productToAdd);
+      }
+    });
+    this.selectedProducts.clear();
+  };
   addToFavorites(product: Product): void {
     if (!product || !product.id) {
       return;
