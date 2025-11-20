@@ -1,7 +1,7 @@
 <mat-dialog-content class="p-2 h-100">
   <div class="d-flex align-items-stretch h-100 product-details flex-wrap gap-4">
     <div class="image-wrapper">
-      <img mat-card-image [src]="baseUrl + data.image" alt="{{ data.name }}" />
+      <img mat-card-image [src]="environment.appUrl + data.image" alt="{{ data.name }}" />
     </div>
     <div class="column">
       <div class="d-flex flex-column">

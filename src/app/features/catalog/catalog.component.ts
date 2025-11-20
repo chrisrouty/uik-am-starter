@@ -19,6 +19,7 @@ import {
   ProductDetailsDialogComponent
 } from '../../shared/components/dialogs/dialogs/product-details/product-details.dialog';
 import {ProductListFilterComponent} from '../../shared/components/product-list-filter/product-list-filter.component';
+import {environment} from '../../../environments/environment.dev';
 
 interface ProductSpecifications {
   label?: string;
@@ -76,7 +77,6 @@ export class CatalogComponent implements OnInit {
   readonly cartService = inject(CartService);
   readonly favoritesService = inject(FavoritesService);
 
-  baseUrl: string = 'http://localhost:3000';
   itemsPerPage: number = 10;
   currentPage: number = 1;
   products: Product[] = [];
@@ -239,4 +239,6 @@ export class CatalogComponent implements OnInit {
         this.isLoadingProducts = false;
       });
   }
+
+  protected readonly environment = environment;
 }

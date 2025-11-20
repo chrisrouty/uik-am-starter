@@ -14,7 +14,7 @@
 
     <div *ngFor="let product of cartProductItems" class="card-product-item">
       <div class="image-wrapper">
-        <img mat-card-image [src]="baseUrl + product.image" alt="{{ product.name }}" />
+        <img mat-card-image [src]="environment.appUrl + product.image" alt="{{ product.name }}" />
       </div>
       <div class="d-flex flex-column gap-2">
         <div class="d-flex flex-column gap-2">

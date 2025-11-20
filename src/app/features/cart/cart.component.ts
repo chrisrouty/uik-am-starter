@@ -12,6 +12,7 @@ import { MatSelectModule } from '@angular/material/select';
 import {FormArray, FormControl, FormGroup, FormsModule} from '@angular/forms';
 import {MatChip} from '@angular/material/chips';
 import {UsePriceFormat} from '../../shared/pipes/usePriceFormat';
+import {environment} from '../../../environments/environment.dev';
 
 @Component({
   selector: 'app-cart',
@@ -38,9 +39,7 @@ import {UsePriceFormat} from '../../shared/pipes/usePriceFormat';
 export class CartComponent implements OnInit {
   @HostBinding('class') class = 'app-cart';
 
-  baseUrl: string = 'http://localhost:3000';
   quantities = [1, 2, 3, 4, 5, 6];
-
 
   readonly cartService = inject(CartService);
 
@@ -53,4 +52,6 @@ export class CartComponent implements OnInit {
   }
 
   ngOnInit(): void {}
+
+  protected readonly environment = environment;
 }

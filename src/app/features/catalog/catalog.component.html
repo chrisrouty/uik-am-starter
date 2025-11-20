@@ -67,7 +67,7 @@
           ></mat-checkbox>
 
           <div class="product-list__image-wrapper">
-            <img mat-card-image [src]="baseUrl + product.image" alt="{{ product.name }}" />
+            <img mat-card-image [src]="environment.appUrl + product.image" alt="{{ product.name }}" />
           </div>
 
           <mat-card-header class="product-list__card-header">

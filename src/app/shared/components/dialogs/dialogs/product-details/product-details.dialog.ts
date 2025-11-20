@@ -15,6 +15,7 @@ import { MatChip } from '@angular/material/chips';
 import { Product } from '../../../../../features/catalog/catalog.component';
 import { CartService } from '../../../../../services/cart.service';
 import {UsePriceFormat} from '../../../../pipes/usePriceFormat';
+import {environment} from '../../../../../../environments/environment.dev';
 
 @Component({
   selector: 'product-details-dialog',
@@ -37,8 +38,6 @@ export class ProductDetailsDialogComponent {
   readonly data = inject<Product>(MAT_DIALOG_DATA);
   readonly cartService = inject(CartService);
 
-  baseUrl: string = 'http://localhost:3000';
-
   onCancel(): void {
     this.dialogRef.close();
   }
@@ -51,4 +50,5 @@ export class ProductDetailsDialogComponent {
     this.onCancel()
   }
 
+  protected readonly environment = environment;
 }
