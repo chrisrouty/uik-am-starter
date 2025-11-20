@@ -91,18 +91,17 @@
           </mat-card-actions>
         </mat-card>
       </ng-container>
-
-      <ng-container *ngIf="filteredData.length === 0" class="product-list__no-results">
-        <div>
-          <p>No products found matching "{{ filterValue }}"</p>
-        </div>
-      </ng-container>
     </div>
+    <ng-container *ngIf="filteredData.length === 0">
+      <div class="product-list__no-results">
+        <p class="fw-medium">No products found matching "{{ filterValue }}"</p>
+      </div>
+    </ng-container>
 
     <div class="product-list__pagination">
       <div class="product-list__pagination-controls d-flex align-items-center gap-6 w-100 justify-content-end">
         <div>
-          <span class="fw-medium">
+          <span class="uik-body-semibold">
             Page {{ currentPage }} of {{ totalPages }}
           </span>
         </div>
@@ -111,7 +110,6 @@
             mat-icon-button
             (click)="goPreviousPage()"
             [disabled]="currentPage === 1"
-            class="product-list__pagination-button product-list__pagination-button--prev"
           >
             <mat-icon>chevron_left</mat-icon>
           </button>
@@ -119,7 +117,6 @@
             mat-icon-button
             (click)="goNextPage()"
             [disabled]="currentPage === totalPages || filteredData.length === 0"
-            class="product-list__pagination-button product-list__pagination-button--next"
           >
             <mat-icon>chevron_right</mat-icon>
           </button>

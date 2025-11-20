@@ -1,6 +1,25 @@
 @use "@visiativ/uik-core/theme/variables/colors" as colors;
+@use "@visiativ/uik-core/theme/variables/typography" as typography;
 
-.header-left {
+
+.uik-header-large {
+  .uik-header-large__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: colors.$primary;
+    color: white;
+    border-radius: 20px;
+    font-size: typography.$font-size-small;
+  }
+}
+
+.uik-header-large__header-left {
   display: flex;
   flex-direction: column;
   .subTitle {
@@ -11,15 +30,14 @@
   }
 }
 
-.header-right {
+.uik-header-large__header-right {
   display: flex;
   align-items: center;
   margin-left: auto;
-}
-
-.icon-buttons {
-  display: flex;
-  align-items: center;
+  .uik-header-large__header-right__icon-buttons {
+    display: flex;
+    align-items: center;
+  }
 }
 
 .uik-avatar-container {
@@ -28,10 +46,10 @@
   border: 2px solid colors.$grey-bg;
   border-radius: 50px;
   padding: 5px 16px 5px 5px;
-  .profile-username {
+  .uik-avatar-container__profile-username {
     font-size: 14px;
   }
-  .icon {
+  .uik-avatar-container__icon {
     transform: rotate( 90deg );
   }
   &:hover {

@@ -1,6 +1,6 @@
 <app-page-layout>
   <div class="cart-list">
-    <div *ngIf="cartProductItems.length > 0" class="cart__actions">
+    <div *ngIf="cartProductItems.length > 0" class="cart-list__actions">
       <a
         mat-flat-button
         routerLink="/checkout"
@@ -12,8 +12,8 @@
       </a>
     </div>
 
-    <div *ngFor="let product of cartProductItems" class="card-product-item">
-      <div class="image-wrapper">
+    <div *ngFor="let product of cartProductItems" class="cart-list__product-item">
+      <div class="product-item__image-wrapper">
         <img mat-card-image [src]="environment.appUrl + product.image" alt="{{ product.name }}" />
       </div>
       <div class="d-flex flex-column gap-2">
@@ -34,7 +34,7 @@
               {{ product.offer }}
             </mat-chip>
           </div>
-          <div class="pricing">
+          <div class="product-item__pricing">
             <span class="discount">{{ product.discount }}</span>
             <span class="price">
               {{ product.price | usePriceFormat }}
@@ -57,8 +57,10 @@
       </div>
     </div>
 
-    <div *ngIf="cartProductItems.length === 0" class="d-flex align-items-center justify-content-center w-100 gap-2 flex-column">
-      <p class="fw-bold m-0">No products in the cart</p>
+    <div *ngIf="cartProductItems.length === 0"
+     class="d-flex align-items-center justify-content-center w-100 gap-2 flex-column"
+    >
+      <p class="uik-body-bold m-0">No products in the cart</p>
       <button
         mat-flat-button
         routerLink="/"

@@ -2,11 +2,11 @@
   <div class="d-flex align-items-center justify-content-center flex-column">
     <ng-container *ngIf="isLoading">
       <uik-spinner></uik-spinner>
-      <p>Payment in progress</p>
+      <p class="uik-typography-font-size-h4">Payment in progress</p>
     </ng-container>
     <ng-container *ngIf="!isLoading">
-      <mat-icon>check_circle</mat-icon>
-      <p>Payment accepted</p>
+      <mat-icon class="uik-color-success" style="font-size: 40px; width: 40px; height: 40px;">check_circle</mat-icon>
+      <p class="uik-typography-font-size-h4">Payment accepted</p>
       <a
         mat-flat-button
         color="primary"

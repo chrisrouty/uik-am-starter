@@ -82,6 +82,14 @@
     padding: 16px;
     z-index: 2;
   }
+
+  .product-list__no-results {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+  }
 }
 
 .mat-icon.favorite {
